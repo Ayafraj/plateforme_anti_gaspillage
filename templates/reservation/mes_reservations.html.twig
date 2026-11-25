@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+{% block title %}Mes réservations{% endblock %}
+
+{% block body %}
+<h2 class="fw-bold mb-4">🛍️ Mes réservations</h2>
+
+{% if reservations is empty %}
+    <div class="text-center py-5 text-muted">
+        <i class="bi bi-bag-x fs-1 d-block mb-2"></i>
+        Vous n'avez aucune réservation pour le moment.
+        <br>
+        <a href="{{ path('list_annonces') }}" class="btn btn-success mt-3">
+            <i class="bi bi-megaphone"></i> Voir les annonces
+        </a>
+    </div>
+{% else %}
+    <div class="row g-4">
+        {% for r in reservations %}
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <h6 class="fw-bold mb-0">{{ r.annonce.titre }}</h6>
+                        {% if r.status == 'Confirmée' %}
+                            <span class="badge bg-success">✓ Confirmée</span>
+                        {% elseif r.status == 'En attente' %}
+                            <span class="badge bg-warning text-dark">⏳ En attente</span>
+                        {% else %}
+                            <span class="badge bg-danger">✗ Annulée</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="small text-muted mb-3">
+                        <div><i class="bi bi-box-seam"></i> Produit : {{ r.annonce.product.nom }}</div>
+                        <div><i class="bi bi-123"></i> Quantité : {{ r.quantite }}</div>
+                        <div><i class="bi bi-calendar"></i> Le : {{ r.dateReservation|date('d/m/Y à H:i') }}</div>
+                        <div><i class="bi bi-currency-exchange"></i> Total :
+                            <strong class="text-success">
+                                {{ (r.quantite * r.annonce.product.prixReduit)|number_format(2) }} TND
+                            </strong>
+                        </div>
+                    </div>
+
+                    {% if r.status == 'En attente' %}
+                        <form method="post" action="{{ path('cancel_reservation', {id: r.id}) }}"
+                              onsubmit="return confirm('Annuler cette réservation ?')">
+                            <input type="hidden" name="_token" value="{{ csrf_token('cancel_' ~ r.id) }}">
+                            <button class="btn btn-outline-danger btn-sm w-100">
+                                <i class="bi bi-x-circle"></i> Annuler la réservation
+                            </button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,329 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Produits — Anti-Gaspillage{% endblock %}
+
+{% block body %}
+
+<div class="container py-5">
+
+    {# En-tête #}
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h1 class="fw-bold mb-2">
+                <i class="bi bi-basket2-fill text-success me-2"></i>
+                Produits anti-gaspillage
+            </h1>
+            <p class="text-muted mb-0">
+                Découvrez les produits disponibles à prix réduit.
+            </p>
+        </div>
+
+        {% if app.user %}
+            <a href="{{ path('add_product') }}"
+               class="btn btn-success rounded-3 px-4 py-2 shadow-sm fw-semibold">
+                <i class="bi bi-plus-circle me-2"></i>
+                Ajouter un produit
+            </a>
+        {% endif %}
+    </div>
+
+    {# Messages Flash #}
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success alert-dismissible fade show rounded-3">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+
+    {% for message in app.flashes('danger') %}
+        <div class="alert alert-danger alert-dismissible fade show rounded-3">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+
+    {# Filtres #}
+    <div class="card shadow-sm border-0 rounded-4 mb-5">
+        <div class="card-body p-4">
+            <form method="get" action="{{ path('list_products') }}">
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-md-4">
+                        <label for="search" class="form-label fw-semibold">
+                            <i class="bi bi-search me-1"></i>
+                            Recherche
+                        </label>
+                        <input
+                            type="text"
+                            id="search"
+                            name="search"
+                            class="form-control rounded-3"
+                            placeholder="Nom ou description..."
+                            value="{{ search|default('') }}"
+                        >
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="minPrix" class="form-label fw-semibold">
+                            Prix minimum
+                        </label>
+                        <input
+                            type="number"
+                            id="minPrix"
+                            name="minPrix"
+                            class="form-control rounded-3"
+                            min="0"
+                            step="0.01"
+                            value="{{ minPrix|default('') }}"
+                            placeholder="0.00"
+                        >
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="maxPrix" class="form-label fw-semibold">
+                            Prix maximum
+                        </label>
+                        <input
+                            type="number"
+                            id="maxPrix"
+                            name="maxPrix"
+                            class="form-control rounded-3"
+                            min="0"
+                            step="0.01"
+                            value="{{ maxPrix|default('') }}"
+                            placeholder="100.00"
+                        >
+                    </div>
+
+                    <div class="col-md-2 d-flex gap-2">
+                        <button type="submit"
+                                class="btn btn-success rounded-3 w-100">
+                            <i class="bi bi-search"></i>
+                        </button>
+
+                        <a href="{{ path('list_products') }}"
+                           class="btn btn-outline-secondary rounded-3">
+                            <i class="bi bi-arrow-clockwise"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+
+    {# Liste des produits #}
+    {% if products is empty %}
+
+        <div class="card border-0 shadow-sm rounded-4 text-center py-5">
+            <div class="card-body">
+                <i class="bi bi-basket display-3 text-muted"></i>
+                <h4 class="fw-bold mt-3">Aucun produit trouvé</h4>
+                <p class="text-muted mb-0">
+                    Essayez de modifier vos critères de recherche.
+                </p>
+            </div>
+        </div>
+
+    {% else %}
+
+        <div class="row g-4">
+
+            {% for product in products %}
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden product-card">
+
+                        {# Image #}
+                        {% if product.image %}
+                            <img
+                                src="{{ asset('images/products/' ~ product.image) }}"
+                                class="card-img-top"
+                                alt="{{ product.nom }}"
+                                style="height: 220px; object-fit: cover;"
+                            >
+                        {% else %}
+                            <img
+                                src="{{ asset('images/no-image.png') }}"
+                                class="card-img-top"
+                                alt="Aucune image disponible"
+                                style="height: 220px; object-fit: cover;"
+                            >
+                        {% endif %}
+
+                        <div class="card-body d-flex flex-column p-4">
+
+                            {# Catégorie #}
+                            <span class="badge bg-success-subtle text-success align-self-start mb-3 px-3 py-2 rounded-pill">
+                                {{ product.categorie.libelle }}
+                            </span>
+
+                            {# Nom #}
+                            <h5 class="card-title fw-bold">
+                                {{ product.nom }}
+                            </h5>
+
+                            {# Description #}
+                            <p class="card-text text-muted">
+                                {{ product.description|length > 100
+                                    ? product.description|slice(0, 100) ~ '...'
+                                    : product.description
+                                }}
+                            </p>
+
+                            {# Prix #}
+                            <div class="mb-3">
+                                <span class="fs-3 fw-bold text-success">
+                                    {{ product.prixReduit|number_format(2, '.', ' ') }}
+                                </span>
+
+                                <span class="text-muted">TND</span>
+
+                                {% if product.prixNormal > 0 %}
+                                    <div class="mt-1">
+                                        <span class="text-decoration-line-through text-muted small">
+                                            {{ product.prixNormal|number_format(2, '.', ' ') }} TND
+                                        </span>
+
+                                        <span class="badge bg-danger ms-2">
+                                            -{{ (((product.prixNormal - product.prixReduit) / product.prixNormal) * 100)|round }}%
+                                        </span>
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            {# Quantité #}
+                            <p class="mb-2">
+                                <i class="bi bi-box-seam text-success me-2"></i>
+                                Quantité :
+                                <strong>{{ product.quantite }}</strong>
+                            </p>
+
+                            {# Date expiration #}
+                            {% set today = date('today') %}
+
+                            {% if product.dateExpiration < today %}
+                                <p class="text-danger mb-2">
+                                    <i class="bi bi-exclamation-circle me-2"></i>
+                                    Produit expiré
+                                </p>
+                            {% else %}
+                                {% set joursRestants = today.diff(product.dateExpiration).days %}
+
+                                {% if joursRestants == 0 %}
+                                    <p class="text-danger mb-2">
+                                        <i class="bi bi-clock me-2"></i>
+                                        Expire aujourd'hui
+                                    </p>
+                                {% elseif joursRestants <= 3 %}
+                                    <p class="text-warning mb-2">
+                                        <i class="bi bi-clock me-2"></i>
+                                        Expire dans {{ joursRestants }} jour(s)
+                                    </p>
+                                {% else %}
+                                    <p class="text-muted mb-2">
+                                        <i class="bi bi-calendar me-2"></i>
+                                        Expire le {{ product.dateExpiration|date('d/m/Y') }}
+                                    </p>
+                                {% endif %}
+                            {% endif %}
+
+                            {# Vendeur #}
+                            <p class="text-muted small mb-3">
+                                <i class="bi bi-shop me-1"></i>
+                                Vendeur : {{ product.vendeur.nom }}
+                            </p>
+
+                            <div class="mt-auto">
+
+                                {# Détails #}
+                                <a
+                                    href="{{ path('show_product', {'id': product.id}) }}"
+                                    class="btn btn-outline-success rounded-3 w-100 mb-3 fw-semibold"
+                                >
+                                    <i class="bi bi-eye me-2"></i>
+                                    Voir les détails
+                                </a>
+
+                                {# Modification et suppression #}
+                                {% if app.user and (
+                                    product.vendeur == app.user
+                                    or is_granted('ROLE_ADMIN')
+                                ) %}
+
+                                    <div class="d-flex gap-2">
+
+                                        {# Modifier #}
+                                        <a
+                                            href="{{ path('edit_product', {'id': product.id}) }}"
+                                            class="btn btn-warning rounded-3 w-50 fw-semibold shadow-sm"
+                                        >
+                                            <i class="bi bi-pencil-square me-1"></i>
+                                            Modifier
+                                        </a>
+
+                                        {# Supprimer #}
+                                        <form
+                                            method="post"
+                                            action="{{ path('delete_product', {'id': product.id}) }}"
+                                            class="w-50"
+                                            onsubmit="return confirm('Voulez-vous vraiment supprimer ce produit ?');"
+                                        >
+                                            <input
+                                                type="hidden"
+                                                name="_token"
+                                                value="{{ csrf_token('delete_' ~ product.id) }}"
+                                            >
+
+                                            <button
+                                                type="submit"
+                                                class="btn btn-danger rounded-3 w-100 fw-semibold shadow-sm"
+                                            >
+                                                <i class="bi bi-trash3 me-1"></i>
+                                                Supprimer
+                                            </button>
+                                        </form>
+
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+<style>
+    .product-card {
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10) !important;
+    }
+
+    .product-card .btn {
+        transition: all 0.2s ease;
+    }
+
+    .product-card .btn:hover {
+        transform: translateY(-2px);
+    }
+</style>
+
+{% endblock %}

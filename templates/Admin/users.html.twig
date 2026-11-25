@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+{% block title %}Gestion des utilisateurs{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h2 class="fw-bold mb-4">👥 Gestion des utilisateurs</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-light fw-bold">
+            Liste des utilisateurs
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Nom</th>
+                        <th>Email</th>
+                        <th>Rôle</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for user in users %}
+                    <tr>
+                        <td class="text-muted">{{ user.id }}</td>
+                        <td><div class="fw-bold">{{ user.nom }}</div></td>
+                        <td>{{ user.email }}</td>
+                        <td>
+                            {% if 'ROLE_ADMIN' in user.roles %}
+                                <span class="badge bg-danger">Admin</span>
+                            {% elseif 'ROLE_VENDEUR' in user.roles %}
+                                <span class="badge bg-primary">Vendeur</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Acheteur</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            {% if user != app.user %}
+                                <form method="post" action="{{ path('admin_delete_user', {id: user.id}) }}"
+                                      onsubmit="return confirm('Supprimer cet utilisateur ?')">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete_user_' ~ user.id) }}">
+                                    <button class="btn btn-outline-danger btn-sm">
+                                        <i class="bi bi-trash"></i> Supprimer
+                                    </button>
+                                </form>
+                            {% else %}
+                                <span class="text-muted small">(vous)</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

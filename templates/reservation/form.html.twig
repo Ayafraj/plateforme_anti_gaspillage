@@ -1,0 +1,67 @@
+﻿{% extends 'base.html.twig' %}
+{% block title %}Réserver — {{ annonce.titre }}{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="mb-3">
+            <a href="{{ path('list_annonces') }}" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-arrow-left"></i> Retour aux annonces
+            </a>
+        </div>
+
+        <div class="card p-4 mb-4 border-start border-success border-4">
+            <h5 class="fw-bold">{{ annonce.titre }}</h5>
+            <p class="text-muted small mb-2">{{ annonce.description }}</p>
+            <div class="row text-center g-2 mt-1">
+                <div class="col-4">
+                    <div class="fw-bold text-success">{{ product.prixReduit }} TND</div>
+                    <div class="small text-muted">Prix réduit</div>
+                </div>
+                <div class="col-4">
+                    <div class="fw-bold">{{ product.quantite }}</div>
+                    <div class="small text-muted">En stock</div>
+                </div>
+                <div class="col-4">
+                    <div class="fw-bold text-warning">{{ product.dateExpiration|date('d/m/Y') }}</div>
+                    <div class="small text-muted">Expiration</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card p-4">
+            <h4 class="fw-bold mb-4"><i class="bi bi-bag-plus"></i> Votre réservation</h4>
+            {{ form_start(form) }}
+                <div class="mb-4">
+                    {{ form_label(form.quantite) }}
+                    {{ form_widget(form.quantite) }}
+                    {{ form_errors(form.quantite) }}
+                    <div class="form-text">Maximum disponible : <strong>{{ product.quantite }}</strong></div>
+                </div>
+                <div id="total-preview" class="alert alert-success d-none">
+                    Total estimé : <strong id="total-val">0</strong> TND
+                </div>
+                {{ form_widget(form.submit) }}
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+const prixReduit = {{ product.prixReduit }};
+const qtyInput = document.querySelector('input[name*="quantite"]');
+const preview = document.getElementById('total-preview');
+const totalVal = document.getElementById('total-val');
+qtyInput?.addEventListener('input', () => {
+    const qty = parseInt(qtyInput.value) || 0;
+    if (qty > 0) {
+        totalVal.textContent = (qty * prixReduit).toFixed(2);
+        preview.classList.remove('d-none');
+    } else {
+        preview.classList.add('d-none');
+    }
+});
+</script>
+{% endblock %}

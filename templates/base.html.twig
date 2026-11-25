@@ -1,24 +1,142 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Plateforme Anti-Gaspillage{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root { --green: #2e7d32; --green-light: #e8f5e9; }
+        body { background: #f8fdf8; font-family: 'Segoe UI', sans-serif; }
+        .navbar { background: var(--green) !important; }
+        .navbar-brand { font-weight: 700; font-size: 1.3rem; }
+        .nav-link { color: rgba(255,255,255,.85) !important; }
+        .nav-link:hover, .nav-link.active { color: #fff !important; }
+        .badge-notif { position: absolute; top: -4px; right: -8px; font-size: .65rem; }
+        .flash-container { position: fixed; top: 70px; right: 20px; z-index: 9999; min-width: 280px; }
+        .card { border: none; box-shadow: 0 2px 8px rgba(0,0,0,.07); border-radius: 12px; }
+        .btn-success { background: var(--green); border-color: var(--green); }
+        .btn-success:hover { background: #1b5e20; border-color: #1b5e20; }
+        .tag-expir-soon { background: #fff3e0; color: #e65100; border-radius: 6px; padding: 2px 8px; font-size: .8rem; }
+        .tag-expir-ok   { background: #e8f5e9; color: #2e7d32; border-radius: 6px; padding: 2px 8px; font-size: .8rem; }
+        footer { background: var(--green); color: rgba(255,255,255,.7); padding: 1rem 0; margin-top: 3rem; font-size: .9rem; }
+    </style>
+    {% block stylesheets %}{% endblock %}
+</head>
+<body>
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand text-white" href="{{ path('list_products') }}">
+            🌿 Anti-Gaspillage
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-        {% set frankenphpHotReload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphpHotReload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphpHotReload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+        <div class="collapse navbar-collapse" id="nav">
+            {% if app.user %}
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link {% if app.request.get('_route') == 'list_products' %}active{% endif %}"
+                           href="{{ path('list_products') }}">
+                            <i class="bi bi-grid"></i> Produits
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if app.request.get('_route') == 'list_annonces' %}active{% endif %}"
+                           href="{{ path('list_annonces') }}">
+                            <i class="bi bi-megaphone"></i> Annonces
+                        </a>
+                    </li>
+                    {% if is_granted('ROLE_VENDEUR') or is_granted('ROLE_ADMIN') %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ path('list_reservations') }}">
+                                <i class="bi bi-calendar-check"></i> Réservations
+                            </a>
+                        </li>
+                    {% endif %}
+                    {% if is_granted('ROLE_ACHETEUR') and not is_granted('ROLE_ADMIN') %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ path('list_reservations_acheteur') }}">
+                                <i class="bi bi-bag-check"></i> Mes réservations
+                            </a>
+                        </li>
+                    {% endif %}
+
+                    {# Menu Admin visible uniquement pour ROLE_ADMIN #}
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                <i class="bi bi-shield-lock"></i> Admin
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" href="{{ path('admin_stats') }}">
+                                        <i class="bi bi-bar-chart"></i> Statistiques
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="{{ path('admin_users') }}">
+                                        <i class="bi bi-people"></i> Utilisateurs
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    {% endif %}
+                </ul>
+
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item me-2 position-relative">
+                        <a class="nav-link" href="{{ path('list_notifications') }}">
+                            <i class="bi bi-bell fs-5"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle"></i> {{ app.user.nom }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><span class="dropdown-item-text text-muted small">{{ app.user.email }}</span></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item text-danger" href="{{ path('app_logout') }}">
+                                    <i class="bi bi-box-arrow-right"></i> Déconnexion
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+{# Flash messages #}
+<div class="flash-container">
+    {% for type, messages in app.flashes %}
+        {% set bsType = type == 'success' ? 'success' : (type == 'danger' ? 'danger' : (type == 'warning' ? 'warning' : 'info')) %}
+        {% for message in messages %}
+            <div class="alert alert-{{ bsType }} alert-dismissible fade show shadow-sm" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endfor %}
+</div>
+
+<main class="container py-4">
+    {% block body %}{% endblock %}
+</main>
+
+<footer class="text-center">
+    <div class="container">
+        🌿 Plateforme Anti-Gaspillage Alimentaire — {{ "now"|date("Y") }}
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+{% block javascripts %}{% endblock %}
+</body>
 </html>

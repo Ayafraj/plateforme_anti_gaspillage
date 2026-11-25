@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+{% block title %}Notifications{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">🔔 Notifications</h2>
+    {% if notifications|length > 0 %}
+        <form method="post" action="{{ path('mark_all_notifications_read') }}">
+            <button class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-check-all"></i> Tout marquer comme lu
+            </button>
+        </form>
+    {% endif %}
+</div>
+
+{% if notifications is empty %}
+    <div class="text-center py-5 text-muted">
+        <i class="bi bi-bell-slash fs-1 d-block mb-2"></i>
+        Aucune notification.
+    </div>
+{% else %}
+    <div class="d-flex flex-column gap-3">
+        {% for notif in notifications %}
+        <div class="card {% if not notif.isRead %}border-start border-success border-3{% endif %}">
+            <div class="card-body d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="d-flex gap-2 align-items-center mb-1">
+                        {% if notif.type == 'reservation' %}
+                            <span class="badge bg-info">📦 Réservation</span>
+                        {% elseif notif.type == 'confirmation' %}
+                            <span class="badge bg-success">✓ Confirmation</span>
+                        {% elseif notif.type == 'annulation' %}
+                            <span class="badge bg-danger">✗ Annulation</span>
+                        {% else %}
+                            <span class="badge bg-secondary">{{ notif.type }}</span>
+                        {% endif %}
+                        {% if not notif.isRead %}
+                            <span class="badge bg-success rounded-pill">Nouveau</span>
+                        {% endif %}
+                    </div>
+                    <p class="mb-0">{{ notif.message }}</p>
+                    <div class="text-muted small mt-1">{{ notif.dateEnvoi|date('d/m/Y à H:i') }}</div>
+                </div>
+                {% if not notif.isRead %}
+                    <button class="btn btn-outline-secondary btn-sm ms-3"
+                            onclick="markRead({{ notif.id }}, this)">
+                        <i class="bi bi-check"></i> Lu
+                    </button>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endif %}
+{% endblock %}
+
+{% block javascripts %}
+<script>
+function markRead(id, btn) {
+    fetch(`/notifications/${id}/read`, { method: 'POST' })
+        .then(() => {
+            btn.closest('.card').classList.remove('border-start', 'border-success', 'border-3');
+            btn.remove();
+        });
+}
+</script>
+{% endblock %}

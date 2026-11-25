@@ -1,0 +1,137 @@
+{% extends 'base.html.twig' %}
+{% block title %}Statistiques — Admin{% endblock %}
+
+{% block body %}
+<h2 class="fw-bold mb-4">📊 Tableau de bord</h2>
+
+{# KPIs #}
+<div class="row g-4 mb-5">
+    <div class="col-md-3">
+        <div class="card p-4 text-center border-start border-success border-4">
+            <div class="fs-1 fw-bold text-success">{{ totalUsers }}</div>
+            <div class="text-muted"><i class="bi bi-people"></i> Utilisateurs</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-4 text-center border-start border-primary border-4">
+            <div class="fs-1 fw-bold text-primary">{{ totalProducts }}</div>
+            <div class="text-muted"><i class="bi bi-box-seam"></i> Produits</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-4 text-center border-start border-warning border-4">
+            <div class="fs-1 fw-bold text-warning">{{ totalAnnonces }}</div>
+            <div class="text-muted"><i class="bi bi-megaphone"></i> Annonces</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-4 text-center border-start border-info border-4">
+            <div class="fs-1 fw-bold text-info">{{ totalReservations }}</div>
+            <div class="text-muted"><i class="bi bi-calendar-check"></i> Réservations</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    {# Statuts des réservations #}
+    <div class="col-md-5">
+        <div class="card p-4 h-100">
+            <h5 class="fw-bold mb-4">Statut des réservations</h5>
+            <div class="d-flex flex-column gap-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span><span class="badge bg-success me-2">✓</span>Confirmées</span>
+                    <strong class="text-success">{{ reservationsConfirmees }}</strong>
+                </div>
+                <div class="progress" style="height:8px">
+                    <div class="progress-bar bg-success" style="width: {{ totalReservations > 0 ? (reservationsConfirmees / totalReservations * 100)|round : 0 }}%"></div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <span><span class="badge bg-warning text-dark me-2">⏳</span>En attente</span>
+                    <strong class="text-warning">{{ reservationsEnAttente }}</strong>
+                </div>
+                <div class="progress" style="height:8px">
+                    <div class="progress-bar bg-warning" style="width: {{ totalReservations > 0 ? (reservationsEnAttente / totalReservations * 100)|round : 0 }}%"></div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <span><span class="badge bg-danger me-2">✗</span>Annulées</span>
+                    <strong class="text-danger">{{ reservationsAnnulees }}</strong>
+                </div>
+                <div class="progress" style="height:8px">
+                    <div class="progress-bar bg-danger" style="width: {{ totalReservations > 0 ? (reservationsAnnulees / totalReservations * 100)|round : 0 }}%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Top produits #}
+    <div class="col-md-7">
+        <div class="card p-4 h-100">
+            <h5 class="fw-bold mb-4">🏆 Top produits réservés</h5>
+            {% if topProducts is empty %}
+                <p class="text-muted">Pas encore de données.</p>
+            {% else %}
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>Produit</th>
+                                <th>Prix réduit</th>
+                                <th>Stock</th>
+                                <th>Expire</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% for i, product in topProducts %}
+                            <tr>
+                                <td>
+                                    {% if i == 0 %}🥇{% elseif i == 1 %}🥈{% elseif i == 2 %}🥉{% else %}{{ i + 1 }}{% endif %}
+                                </td>
+                                <td>
+                                    <div class="fw-bold">{{ product.nom }}</div>
+                                    <div class="text-muted small">{{ product.categorie.libelle }}</div>
+                                </td>
+                                <td class="text-success fw-bold">{{ product.prixReduit }} TND</td>
+                                <td>{{ product.quantite }}</td>
+                                <td>{{ product.dateExpiration|date('d/m/Y') }}</td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    {# Utilisateurs actifs #}
+    <div class="col-12">
+        <div class="card p-4">
+            <h5 class="fw-bold mb-4">👤 Utilisateurs actifs</h5>
+            {% if activeUsers is empty %}
+                <p class="text-muted">Aucun utilisateur n'a encore effectué de réservation.</p>
+            {% else %}
+                <div class="row row-cols-2 row-cols-md-4 g-3">
+                    {% for user in activeUsers %}
+                    <div class="col">
+                        <div class="border rounded p-3 text-center">
+                            <div class="fw-bold">{{ user.nom }}</div>
+                            <div class="text-muted small">{{ user.email }}</div>
+                            <div class="mt-1">
+                                <span class="badge bg-{{ 'ROLE_VENDEUR' in user.roles ? 'primary' : 'secondary' }}">
+                                    {{ 'ROLE_VENDEUR' in user.roles ? 'Vendeur' : 'Acheteur' }}
+                                </span>
+                            </div>
+                            <div class="text-muted small mt-1">
+                                {{ user.reservations|length }} réservation(s)
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
