@@ -1,0 +1,45 @@
+SEMAINE 9 - INTERFACE ET TESTS NON FONCTIONNELS (Playwright)
+
+CONTENU
+  tests/parcours-critique.spec.js   E2E-01 a E2E-06 : connexion, creation produit + annonce, reservation, verification, cas negatifs
+  tests/securite.spec.js            SEC-01 a SEC-07 : CSRF, cookie de session, XSS stocke et reflechi, injection SQL, televersement, en-tetes HTTP
+  tests/performance.spec.js         PERF-01 a PERF-02 : temps de chargement (mediane de 5 mesures) et temps de l'API JWT
+  tests/accessibilite.spec.js       A11Y-01 a A11Y-04 : axe-core WCAG 2.0/2.1 A et AA sur 4 pages
+  run-regression.bat                suite de regression complete : PHPUnit + Playwright + Newman
+  AntiGaspillage_API_Semaine8.postman_collection.json   (utilisee par la regression)
+
+ETIQUETTES : @smoke (parcours vital, rapide)  @regression (fonctionnel + securite)  @nonfunc (performance + accessibilite)  @info (releve sans verdict)
+
+PREREQUIS (une seule fois)
+  1. Node.js LTS installe : ouvrir un terminal et taper  node -v
+  2. Copier ce dossier "e2e" a la racine du projet (a cote de src, tests, vendor)
+  3. Dans le dossier e2e :
+       npm install
+       npx playwright install chromium
+  4. Modifier e2e\env.bat : coller votre DATABASE_URL (voir les explications dans le fichier)
+     et la terminer par la base anti_gaspillage_test.
+  5. (optionnel) npm install -g newman   pour inclure la collection Postman dans la regression
+
+LANCER A LA MAIN
+  Terminal 1 (laisser ouvert) :   e2e\start-server.bat
+  Terminal 2 (racine du projet) : e2e\reset-db.bat
+  Terminal 3 (dossier e2e) :      npm run test:smoke        (parcours critique + connexion)
+                                  npm run test:regression
+                                  npm run test:nonfunc
+                                  npm run test:info
+                                  npm run test                (tout)
+                                  npm run report              (rapport HTML)
+
+SUITE DE REGRESSION EN UNE COMMANDE (racine du projet)
+  e2e\run-regression.bat
+
+SECURITE DES DONNEES
+  Les tests creent des produits, annonces et reservations. Ils tournent sur la base anti_gaspillage_test,
+  recreee par reset-db.bat. La base de developpement anti_gaspillage n'est jamais touchee ; les .bat
+  s'arretent si DATABASE_URL ne pointe pas vers anti_gaspillage_test.
+
+PREUVES POUR LE RAPPORT
+  - capture ou texte de la sortie de "npm run test" (liste des tests PASS/FAIL)
+  - e2e\playwright-report\index.html (ouvrir, capture)
+  - e2e\results\*.json : performance-pages.json, performance-api.json, accessibilite-*.json, securite-entetes.json
+  - e2e\results\results.json et phpunit.txt, newman.txt apres run-regression.bat

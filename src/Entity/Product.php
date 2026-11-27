@@ -11,7 +11,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: ProductRepository::class)]
 #[Assert\Expression(
-    expression: 'this.prixReduit === null || this.prixNormal === null || this.prixReduit <= this.prixNormal',
+    expression: 'this.getPrixReduit() === null || this.getPrixNormal() === null || this.getPrixReduit() <= this.getPrixNormal()',
     message: 'Le prix réduit doit être inférieur ou égal au prix normal.'
 )]
 class Product

@@ -1,0 +1,25 @@
+{
+  "page": "annonces",
+  "url": "http://127.0.0.1:8002/annonces",
+  "regles_ok": 24,
+  "violations_par_impact": {
+    "critical": 0,
+    "serious": 2,
+    "moderate": 0,
+    "minor": 0
+  },
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "aide": "Elements must meet minimum color contrast ratio thresholds",
+      "occurrences": 45
+    },
+    {
+      "id": "link-name",
+      "impact": "serious",
+      "aide": "Links must have discernible text",
+      "occurrences": 1
+    }
+  ]
+}

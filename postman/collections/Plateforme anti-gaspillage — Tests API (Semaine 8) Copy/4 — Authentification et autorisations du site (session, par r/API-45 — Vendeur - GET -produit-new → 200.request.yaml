@@ -1,0 +1,11 @@
+$kind: http-request
+name: "API-45 — Vendeur : GET /produit/new → 200"
+url: "{{baseUrl}}/produit/new"
+method: GET
+scripts:
+  - type: afterResponse
+    code: pm.test("Code de statut 200", () => pm.response.to.have.status(200));
+    language: text/javascript
+settings:
+  followRedirects: false
+order: 18000

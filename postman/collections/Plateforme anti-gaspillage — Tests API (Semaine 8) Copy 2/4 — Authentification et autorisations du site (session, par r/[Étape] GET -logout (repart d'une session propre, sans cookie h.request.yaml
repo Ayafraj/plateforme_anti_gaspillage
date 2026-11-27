@@ -1,0 +1,14 @@
+$kind: http-request
+name: "[Étape] GET /logout (repart d'une session propre, sans cookie hérité d'un lancement précédent)"
+url: "{{baseUrl}}/logout"
+method: GET
+scripts:
+  - type: beforeRequest
+    code: 'try { pm.cookies.jar().clear(pm.collectionVariables.get("baseUrl"), () => {}); } catch (e) { /* domaine non autorisé : le /logout ci-dessous suffit */ }'
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("Code de statut 302", () => pm.response.to.have.status(302));
+    language: text/javascript
+settings:
+  followRedirects: false
+order: 1000

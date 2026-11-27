@@ -1,0 +1,19 @@
+$kind: http-request
+name: API-37 — Connexion acheteur → redirigé vers /produits
+url: "{{baseUrl}}/login"
+method: POST
+body:
+  type: urlencoded
+  content:
+    _username: "{{acheteur_email}}"
+    _password: "{{acheteur_password}}"
+    _csrf_token: "{{csrf}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Code de statut 302", () => pm.response.to.have.status(302));
+      pm.test("Redirection (Location) vers /produits", () => pm.expect(pm.response.headers.get("Location") || "").to.include("/produits"));
+    language: text/javascript
+settings:
+  followRedirects: false
+order: 8000

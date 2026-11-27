@@ -1,0 +1,15 @@
+$kind: http-request
+name: API-23 — PATCH /api/test avec token valide → 405
+url: "{{baseUrl}}/api/test"
+method: PATCH
+headers:
+  Authorization: Bearer {{token_acheteur}}
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Code de statut 405", () => pm.response.to.have.status(405));
+      pm.test("En-tête Allow contient GET", () => pm.expect(pm.response.headers.get("Allow") || "").to.include("GET"));
+      pm.test("Temps de réponse < 3000 ms", () => pm.expect(pm.response.responseTime).to.be.below(3000));
+    language: text/javascript
+order: 13000

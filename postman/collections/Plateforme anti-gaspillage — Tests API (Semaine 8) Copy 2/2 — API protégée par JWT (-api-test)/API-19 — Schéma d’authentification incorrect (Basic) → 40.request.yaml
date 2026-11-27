@@ -1,0 +1,17 @@
+$kind: http-request
+name: API-19 — Schéma d’authentification incorrect (Basic) → 401
+url: "{{baseUrl}}/api/test"
+method: GET
+headers:
+  Authorization: "{{basic_auth_02jx}}"
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Code de statut 401", () => pm.response.to.have.status(401));
+      pm.test("En-tête Content-Type : application/json", () => pm.expect(pm.response.headers.get("Content-Type") || "").to.include("application/json"));
+      pm.test("Temps de réponse < 3000 ms", () => pm.expect(pm.response.responseTime).to.be.below(3000));
+      pm.test("Aucune donnée utilisateur n'est divulguée", () => pm.expect(pm.response.text()).to.not.include("\"user\""));
+      pm.test("Le corps JSON contient un message", () => pm.expect(pm.response.json()).to.have.property("message"));
+    language: text/javascript
+order: 9000

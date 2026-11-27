@@ -1,0 +1,19 @@
+{
+  "page": "login",
+  "url": "http://127.0.0.1:8002/login",
+  "regles_ok": 25,
+  "violations_par_impact": {
+    "critical": 0,
+    "serious": 1,
+    "moderate": 0,
+    "minor": 0
+  },
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "aide": "Elements must meet minimum color contrast ratio thresholds",
+      "occurrences": 3
+    }
+  ]
+}

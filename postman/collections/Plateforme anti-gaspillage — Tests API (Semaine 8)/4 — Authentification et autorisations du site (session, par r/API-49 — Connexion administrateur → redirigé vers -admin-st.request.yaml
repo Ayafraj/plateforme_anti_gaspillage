@@ -1,0 +1,19 @@
+$kind: http-request
+name: API-49 — Connexion administrateur → redirigé vers /admin/stats
+url: "{{baseUrl}}/login"
+method: POST
+body:
+  type: urlencoded
+  content:
+    _username: "{{admin_email}}"
+    _password: "{{admin_password}}"
+    _csrf_token: "{{csrf}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Code de statut 302", () => pm.response.to.have.status(302));
+      pm.test("Redirection (Location) vers /admin/stats", () => pm.expect(pm.response.headers.get("Location") || "").to.include("/admin/stats"));
+    language: text/javascript
+settings:
+  followRedirects: false
+order: 24000

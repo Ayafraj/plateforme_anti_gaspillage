@@ -1,0 +1,37 @@
+{
+  "echantillons": 5,
+  "budgets": {
+    "load_ms": 3000,
+    "ttfb_ms": 1500
+  },
+  "resultats": [
+    {
+      "page": "/produits",
+      "ttfb_median_ms": 91,
+      "dom_content_loaded_median_ms": 202,
+      "load_median_ms": 410,
+      "load_max_ms": 465
+    },
+    {
+      "page": "/annonces",
+      "ttfb_median_ms": 192,
+      "dom_content_loaded_median_ms": 274,
+      "load_median_ms": 274,
+      "load_max_ms": 440
+    },
+    {
+      "page": "/produit/new",
+      "ttfb_median_ms": 112,
+      "dom_content_loaded_median_ms": 230,
+      "load_median_ms": 230,
+      "load_max_ms": 272
+    },
+    {
+      "page": "/annonce/new",
+      "ttfb_median_ms": 125,
+      "dom_content_loaded_median_ms": 217,
+      "load_median_ms": 218,
+      "load_max_ms": 315
+    }
+  ]
+}

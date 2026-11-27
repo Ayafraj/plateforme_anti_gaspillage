@@ -1,0 +1,13 @@
+$kind: http-request
+name: "API-33 — Sans session : GET /produits → redirigé vers /login"
+url: "{{baseUrl}}/produits"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Code de statut 302", () => pm.response.to.have.status(302));
+      pm.test("Redirection (Location) vers /login", () => pm.expect(pm.response.headers.get("Location") || "").to.include("/login"));
+    language: text/javascript
+settings:
+  followRedirects: false
+order: 2000

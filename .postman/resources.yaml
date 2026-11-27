@@ -1,0 +1,17 @@
+# Use this workspace to collaborate
+workspace:
+  id: 89230c5c-0b89-4c0c-8c16-e7f3cb27b0c6
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../postman/collections/Plateforme anti-gaspillage — Tests API (Semaine 8) Copy: 07d02e2e-4c78-4302-8656-aa59e0e0342f
+    ../postman/collections/Plateforme anti-gaspillage — Tests API (Semaine 8) Copy 2: cf9d4d6f-e588-4970-9cba-6dcb39bd9a1c
+    ../postman/collections/Plateforme anti-gaspillage — Tests API (Semaine 8): 9b04f63a-6e29-4061-a755-dd6e62dc6ff8
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

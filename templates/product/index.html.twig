@@ -1,4 +1,3 @@
-
 {% extends 'base.html.twig' %}
 
 {% block title %}Produits — Anti-Gaspillage{% endblock %}
@@ -11,7 +10,7 @@
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
         <div>
             <h1 class="fw-bold mb-2">
-                <i class="bi bi-basket2-fill text-success me-2"></i>
+                <i class="bi bi-basket2-fill text-success me-2" aria-hidden="true"></i>
                 Produits anti-gaspillage
             </h1>
             <p class="text-muted mb-0">
@@ -22,7 +21,7 @@
         {% if app.user %}
             <a href="{{ path('add_product') }}"
                class="btn btn-success rounded-3 px-4 py-2 shadow-sm fw-semibold">
-                <i class="bi bi-plus-circle me-2"></i>
+                <i class="bi bi-plus-circle me-2" aria-hidden="true"></i>
                 Ajouter un produit
             </a>
         {% endif %}
@@ -31,17 +30,17 @@
     {# Messages Flash #}
     {% for message in app.flashes('success') %}
         <div class="alert alert-success alert-dismissible fade show rounded-3">
-            <i class="bi bi-check-circle-fill me-2"></i>
+            <i class="bi bi-check-circle-fill me-2" aria-hidden="true"></i>
             {{ message }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer le message"></button>
         </div>
     {% endfor %}
 
     {% for message in app.flashes('danger') %}
         <div class="alert alert-danger alert-dismissible fade show rounded-3">
-            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i>
             {{ message }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer le message"></button>
         </div>
     {% endfor %}
 
@@ -53,7 +52,7 @@
 
                     <div class="col-md-4">
                         <label for="search" class="form-label fw-semibold">
-                            <i class="bi bi-search me-1"></i>
+                            <i class="bi bi-search me-1" aria-hidden="true"></i>
                             Recherche
                         </label>
                         <input
@@ -99,14 +98,20 @@
                     </div>
 
                     <div class="col-md-2 d-flex gap-2">
+                        {# Bouton recherche : texte accessible #}
                         <button type="submit"
-                                class="btn btn-success rounded-3 w-100">
-                            <i class="bi bi-search"></i>
+                                class="btn btn-success rounded-3 w-100"
+                                aria-label="Lancer la recherche"
+                                title="Lancer la recherche">
+                            <i class="bi bi-search" aria-hidden="true"></i>
                         </button>
 
+                        {# Lien réinitialiser : texte accessible #}
                         <a href="{{ path('list_products') }}"
-                           class="btn btn-outline-secondary rounded-3">
-                            <i class="bi bi-arrow-clockwise"></i>
+                           class="btn btn-outline-secondary rounded-3"
+                           aria-label="Réinitialiser les filtres"
+                           title="Réinitialiser les filtres">
+                            <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
                         </a>
                     </div>
 
@@ -120,8 +125,8 @@
 
         <div class="card border-0 shadow-sm rounded-4 text-center py-5">
             <div class="card-body">
-                <i class="bi bi-basket display-3 text-muted"></i>
-                <h4 class="fw-bold mt-3">Aucun produit trouvé</h4>
+                <i class="bi bi-basket display-3 text-muted" aria-hidden="true"></i>
+                <h2 class="h4 fw-bold mt-3">Aucun produit trouvé</h2>
                 <p class="text-muted mb-0">
                     Essayez de modifier vos critères de recherche.
                 </p>
@@ -163,9 +168,9 @@
                             </span>
 
                             {# Nom #}
-                            <h5 class="card-title fw-bold">
+                            <h2 class="card-title h5 fw-bold">
                                 {{ product.nom }}
-                            </h5>
+                            </h2>
 
                             {# Description #}
                             <p class="card-text text-muted">
@@ -198,7 +203,7 @@
 
                             {# Quantité #}
                             <p class="mb-2">
-                                <i class="bi bi-box-seam text-success me-2"></i>
+                                <i class="bi bi-box-seam text-success me-2" aria-hidden="true"></i>
                                 Quantité :
                                 <strong>{{ product.quantite }}</strong>
                             </p>
@@ -208,7 +213,7 @@
 
                             {% if product.dateExpiration < today %}
                                 <p class="text-danger mb-2">
-                                    <i class="bi bi-exclamation-circle me-2"></i>
+                                    <i class="bi bi-exclamation-circle me-2" aria-hidden="true"></i>
                                     Produit expiré
                                 </p>
                             {% else %}
@@ -216,17 +221,17 @@
 
                                 {% if joursRestants == 0 %}
                                     <p class="text-danger mb-2">
-                                        <i class="bi bi-clock me-2"></i>
+                                        <i class="bi bi-clock me-2" aria-hidden="true"></i>
                                         Expire aujourd'hui
                                     </p>
                                 {% elseif joursRestants <= 3 %}
                                     <p class="text-warning mb-2">
-                                        <i class="bi bi-clock me-2"></i>
+                                        <i class="bi bi-clock me-2" aria-hidden="true"></i>
                                         Expire dans {{ joursRestants }} jour(s)
                                     </p>
                                 {% else %}
                                     <p class="text-muted mb-2">
-                                        <i class="bi bi-calendar me-2"></i>
+                                        <i class="bi bi-calendar me-2" aria-hidden="true"></i>
                                         Expire le {{ product.dateExpiration|date('d/m/Y') }}
                                     </p>
                                 {% endif %}
@@ -234,7 +239,7 @@
 
                             {# Vendeur #}
                             <p class="text-muted small mb-3">
-                                <i class="bi bi-shop me-1"></i>
+                                <i class="bi bi-shop me-1" aria-hidden="true"></i>
                                 Vendeur : {{ product.vendeur.nom }}
                             </p>
 
@@ -245,7 +250,7 @@
                                     href="{{ path('show_product', {'id': product.id}) }}"
                                     class="btn btn-outline-success rounded-3 w-100 mb-3 fw-semibold"
                                 >
-                                    <i class="bi bi-eye me-2"></i>
+                                    <i class="bi bi-eye me-2" aria-hidden="true"></i>
                                     Voir les détails
                                 </a>
 
@@ -262,7 +267,7 @@
                                             href="{{ path('edit_product', {'id': product.id}) }}"
                                             class="btn btn-warning rounded-3 w-50 fw-semibold shadow-sm"
                                         >
-                                            <i class="bi bi-pencil-square me-1"></i>
+                                            <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
                                             Modifier
                                         </a>
 
@@ -283,7 +288,7 @@
                                                 type="submit"
                                                 class="btn btn-danger rounded-3 w-100 fw-semibold shadow-sm"
                                             >
-                                                <i class="bi bi-trash3 me-1"></i>
+                                                <i class="bi bi-trash3 me-1" aria-hidden="true"></i>
                                                 Supprimer
                                             </button>
                                         </form>

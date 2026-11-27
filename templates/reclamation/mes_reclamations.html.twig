@@ -1,0 +1,67 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes réclamations{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h2 class="mb-4">Mes réclamations</h2>
+
+    {% if reclamations is empty %}
+        <div class="alert alert-info">
+            Vous n'avez pas encore déposé de réclamation.
+        </div>
+    {% else %}
+        <div class="row">
+            {% for reclamation in reclamations %}
+                <div class="col-md-6 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                Réclamation n° {{ reclamation.id }}
+                            </h5>
+
+                            <p>
+                                <strong>Réservation :</strong>
+                                #{{ reclamation.reservation.id }}
+                            </p>
+
+                            <p>
+                                <strong>Description :</strong><br>
+                                {{ reclamation.description }}
+                            </p>
+
+                            <p>
+                                <strong>Date :</strong>
+                                {{ reclamation.dateCreation|date('d/m/Y H:i') }}
+                            </p>
+
+                            <p>
+                                <strong>Statut :</strong>
+
+                                {% if reclamation.statut == 'Résolue' %}
+                                    <span class="badge bg-success">
+                                        {{ reclamation.statut }}
+                                    </span>
+                                {% elseif reclamation.statut == 'Rejetée' %}
+                                    <span class="badge bg-danger">
+                                        {{ reclamation.statut }}
+                                    </span>
+                                {% elseif reclamation.statut == 'En cours' %}
+                                    <span class="badge bg-warning text-dark">
+                                        {{ reclamation.statut }}
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-secondary">
+                                        {{ reclamation.statut }}
+                                    </span>
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

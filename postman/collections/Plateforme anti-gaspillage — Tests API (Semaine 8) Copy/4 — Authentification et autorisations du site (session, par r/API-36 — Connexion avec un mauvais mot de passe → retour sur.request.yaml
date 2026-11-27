@@ -1,0 +1,19 @@
+$kind: http-request
+name: API-36 — Connexion avec un mauvais mot de passe → retour sur /login
+url: "{{baseUrl}}/login"
+method: POST
+body:
+  type: urlencoded
+  content:
+    _username: "{{acheteur_email}}"
+    _password: mauvais-mot-de-passe
+    _csrf_token: "{{csrf}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Code de statut 302", () => pm.response.to.have.status(302));
+      pm.test("Redirection (Location) vers /login", () => pm.expect(pm.response.headers.get("Location") || "").to.include("/login"));
+    language: text/javascript
+settings:
+  followRedirects: false
+order: 6000

@@ -1,0 +1,12 @@
+{
+  "echantillons": [
+    923,
+    841,
+    850,
+    770,
+    895
+  ],
+  "mediane_ms": 850,
+  "max_ms": 923,
+  "budget_ms": 2000
+}

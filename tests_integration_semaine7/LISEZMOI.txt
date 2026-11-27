@@ -1,0 +1,18 @@
+SEMAINE 7 - TESTS D'INTEGRATION (plateforme_anti_gaspillage)
+
+1) Copier le dossier tests/Integration dans le projet (a cote de tests/Unit).
+
+2) Dependances (si absentes) :
+   composer require --dev symfony/browser-kit symfony/css-selector
+
+3) Base de test (meme serveur MySQL/MariaDB que le projet) :
+   php bin/console --env=test doctrine:database:create
+   -> doit afficher une base nommee anti_gaspillage_test (suffixe _test).
+   Si le nom n'a pas le suffixe _test, les tests s'arretent (garde-fou) et ne touchent pas a anti_gaspillage.
+   (Le schema est recree automatiquement avant chaque test : pas besoin de schema:create.)
+
+4) Lancer :
+   php vendor/bin/phpunit tests/Integration --testdox
+
+5) Preuves a joindre : capture de --testdox + capture phpMyAdmin de la base anti_gaspillage_test
+   (apres un test, les tables existent ; elles sont videes/recreees au test suivant).

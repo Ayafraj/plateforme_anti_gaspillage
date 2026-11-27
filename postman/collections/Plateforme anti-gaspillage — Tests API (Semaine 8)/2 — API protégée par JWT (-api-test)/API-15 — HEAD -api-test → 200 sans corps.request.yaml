@@ -1,0 +1,14 @@
+$kind: http-request
+name: API-15 — HEAD /api/test → 200 sans corps
+url: "{{baseUrl}}/api/test"
+method: HEAD
+headers:
+  Authorization: Bearer {{token_acheteur}}
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Code de statut 200", () => pm.response.to.have.status(200));
+      pm.test("Corps vide", () => pm.expect(pm.response.text()).to.eql(""));
+    language: text/javascript
+order: 5000

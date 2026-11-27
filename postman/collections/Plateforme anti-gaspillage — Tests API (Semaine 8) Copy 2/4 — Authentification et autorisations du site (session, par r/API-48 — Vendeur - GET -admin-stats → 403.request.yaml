@@ -1,0 +1,11 @@
+$kind: http-request
+name: "API-48 — Vendeur : GET /admin/stats → 403"
+url: "{{baseUrl}}/admin/stats"
+method: GET
+scripts:
+  - type: afterResponse
+    code: pm.test("Code de statut 403", () => pm.response.to.have.status(403));
+    language: text/javascript
+settings:
+  followRedirects: false
+order: 21000

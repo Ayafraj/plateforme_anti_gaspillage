@@ -1,0 +1,13 @@
+$kind: http-request
+name: "API-35 — Sans session : POST /reservation/1/annuler → redirigé vers /login"
+url: "{{baseUrl}}/reservation/1/annuler"
+method: POST
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Code de statut 302", () => pm.response.to.have.status(302));
+      pm.test("Redirection (Location) vers /login", () => pm.expect(pm.response.headers.get("Location") || "").to.include("/login"));
+    language: text/javascript
+settings:
+  followRedirects: false
+order: 4000

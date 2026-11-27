@@ -1,0 +1,14 @@
+$kind: http-request
+name: API-25 — Route inexistante /api/inexistant → 404
+url: "{{baseUrl}}/api/inexistant"
+method: GET
+headers:
+  Authorization: Bearer {{token_acheteur}}
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Code de statut 404", () => pm.response.to.have.status(404));
+      pm.test("Temps de réponse < 3000 ms", () => pm.expect(pm.response.responseTime).to.be.below(3000));
+    language: text/javascript
+order: 15000

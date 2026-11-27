@@ -1,0 +1,86 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle réclamation{% endblock %}
+
+{% block body %}
+<div class="container mt-4 mb-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-7">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-header bg-success text-white py-3">
+                    <h4 class="mb-0 fw-bold">
+                        <i class="bi bi-chat-left-text"></i>
+                        Déposer une réclamation
+                    </h4>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <div class="alert alert-light border mb-4">
+                        <div class="fw-bold text-success mb-1">
+                            <i class="bi bi-receipt"></i>
+                            Réservation n° {{ reservation.id }}
+                        </div>
+                        <small class="text-muted">
+                            Expliquez-nous votre problème afin que nous puissions vous aider.
+                        </small>
+                    </div>
+
+                    <form method="post">
+
+                        <input
+                            type="hidden"
+                            name="_token"
+                            value="{{ csrf_token('create_reclamation_' ~ reservation.id) }}"
+                        >
+
+                        <div class="mb-4">
+                            <label for="description" class="form-label fw-bold">
+                                Description de votre réclamation
+                            </label>
+
+                            <textarea
+                                name="description"
+                                id="description"
+                                class="form-control"
+                                rows="6"
+                                minlength="10"
+                                maxlength="5000"
+                                required
+                                placeholder="Décrivez votre problème ici..."
+                            ></textarea>
+
+                            <div class="form-text">
+                                Minimum 10 caractères et maximum 5000 caractères.
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2">
+
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-send"></i>
+                                Envoyer la réclamation
+                            </button>
+
+                            <a href="{{ path('list_reservations_acheteur') }}"
+                               class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i>
+                                Retour
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

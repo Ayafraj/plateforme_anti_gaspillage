@@ -1,0 +1,57 @@
+$kind: collection
+description: Collection exécutable (Postman Runner ou newman). Application attendue sur {{baseUrl}}. Comptes issus des fixtures.
+variables:
+  - key: baseUrl
+    value: http://127.0.0.1:8001
+    disabled: false
+    secret: false
+  - key: acheteur_email
+    value: ahmed@acheteur.tn
+    disabled: false
+    secret: false
+  - key: acheteur_password
+    value: acheteur123
+    disabled: false
+    secret: false
+  - key: vendeur_email
+    value: carrefour@vendeur.tn
+    disabled: false
+    secret: false
+  - key: vendeur_password
+    value: vendeur123
+    disabled: false
+    secret: false
+  - key: admin_email
+    value: admin@anti-gaspillage.tn
+    disabled: false
+    secret: false
+  - key: admin_password
+    value: admin123
+    disabled: false
+    secret: false
+  - key: token_acheteur
+    value: ""
+    disabled: false
+    secret: false
+  - key: token_vendeur
+    value: ""
+    disabled: false
+    secret: false
+  - key: token_admin
+    value: ""
+    disabled: false
+    secret: false
+  - key: token_altere
+    value: ""
+    disabled: false
+    secret: false
+  - key: csrf
+    value: ""
+    disabled: false
+    secret: false
+  - key: bearer_token_14lb
+    secret: true
+    disabled: false
+  - key: basic_auth_02jx
+    secret: true
+    disabled: false

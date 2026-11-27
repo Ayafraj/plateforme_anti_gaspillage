@@ -1,0 +1,11 @@
+$kind: http-request
+name: "API-46 — Vendeur : GET /reservation/new/1 (réservé acheteur) → 403"
+url: "{{baseUrl}}/reservation/new/1"
+method: GET
+scripts:
+  - type: afterResponse
+    code: pm.test("Code de statut 403", () => pm.response.to.have.status(403));
+    language: text/javascript
+settings:
+  followRedirects: false
+order: 19000

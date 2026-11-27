@@ -1,0 +1,27 @@
+PHPUnit 13.1.7 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.1
+Configuration: C:\Users\DELL\plateforme_anti_gaspillage\phpunit.dist.xml
+
+...........                                                       11 / 11 (100%)
+
+Time: 00:53.028, Memory: 76.00 MB
+
+[4mProduct Persistence (App\Tests\Integration\ProductPersistence)[0m
+[32m ✔ [0mCycle complet crud du produit
+[32m ✔ [0mProduit sans vendeur est refuse par la base
+[32m ✔ [0mSuppression dun produit avec annonce est refusee par la cle etrangere
+
+[4mReservation Flow (App\Tests\Integration\ReservationFlow)[0m
+[32m ✔ [0mReservation decremente le stock et notifie le vendeur
+[32m ✔ [0mReservation au dela du stock est refusee et ne change rien
+[32m ✔ [0mProduit expire ne peut pas etre reserve
+[32m ✔ [0mAnnulation restitue le stock et notifie le vendeur
+
+[4mUser Et Reclamation Integrity (App\Tests\Integration\UserEtReclamationIntegrity)[0m
+[32m ✔ [0mEmail en double est refuse par la contrainte unique sql
+[32m ✔ [0mValidateur unique entity detecte le doublon via la base
+[32m ✔ [0mSuppression dune reservation supprime ses reclamations par cascade sql
+[32m ✔ [0mStatut de reclamation est persiste apres transition
+
+[30;42mOK (11 tests, 43 assertions)[0m

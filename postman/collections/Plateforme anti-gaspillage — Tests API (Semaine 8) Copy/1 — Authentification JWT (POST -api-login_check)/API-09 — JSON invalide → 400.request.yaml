@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/api/login_check"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: "{ ceci n'est pas du json"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Code de statut 400", () => pm.response.to.have.status(400));
+      pm.test("Temps de réponse < 3000 ms", () => pm.expect(pm.response.responseTime).to.be.below(3000));
+      pm.test("Aucun token n'est délivré", () => pm.expect(pm.response.text()).to.not.include("\"token\""));
+    language: text/javascript
+order: 10000

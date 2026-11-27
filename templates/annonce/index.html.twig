@@ -6,14 +6,14 @@
     <h2 class="fw-bold mb-0">📢 Annonces actives</h2>
     {% if is_granted('ROLE_VENDEUR') or is_granted('ROLE_ADMIN') %}
         <a href="{{ path('add_annonce') }}" class="btn btn-success">
-            <i class="bi bi-plus-lg"></i> Publier une annonce
+            <i class="bi bi-plus-lg" aria-hidden="true"></i> Publier une annonce
         </a>
     {% endif %}
 </div>
 
 {% if annonces is empty %}
     <div class="text-center py-5 text-muted">
-        <i class="bi bi-megaphone fs-1 d-block mb-2"></i>
+        <i class="bi bi-megaphone fs-1 d-block mb-2" aria-hidden="true"></i>
         Aucune annonce disponible pour le moment.
     </div>
 {% else %}
@@ -29,10 +29,10 @@
 
                     {# ✅ Nom du vendeur #}
                     <p class="small text-muted mb-1">
-                        <i class="bi bi-shop"></i> <strong>{{ annonce.vendeur.nom }}</strong>
+                        <i class="bi bi-shop" aria-hidden="true"></i> <strong>{{ annonce.vendeur.nom }}</strong>
                     </p>
 
-                    <h5 class="fw-bold">{{ annonce.titre }}</h5>
+                    <h3 class="h5 fw-bold">{{ annonce.titre }}</h3>
                     <p class="text-muted small flex-grow-1">
                         {{ annonce.description|slice(0, 120) }}{% if annonce.description|length > 120 %}...{% endif %}
                     </p>
@@ -47,37 +47,47 @@
                             </span>
                         </div>
                         <div class="text-muted mt-1">
-                            <i class="bi bi-box-seam"></i> Stock : {{ annonce.product.quantite }}
+                            <i class="bi bi-box-seam" aria-hidden="true"></i> Stock : {{ annonce.product.quantite }}
                             &nbsp;|&nbsp;
-                            <i class="bi bi-calendar-x"></i> Expire : {{ annonce.product.dateExpiration|date('d/m/Y') }}
+                            <i class="bi bi-calendar-x" aria-hidden="true"></i> Expire : {{ annonce.product.dateExpiration|date('d/m/Y') }}
                         </div>
                     </div>
 
                     <div class="d-flex gap-2 mt-auto">
-                       {% if is_granted('ROLE_ACHETEUR') %}
-    {% if annonce.product.dateExpiration >= date('today')
-        and annonce.product.quantite > 0 %}
+                        {% if is_granted('ROLE_ACHETEUR') %}
+                            {% if annonce.product.dateExpiration >= date('today')
+                                and annonce.product.quantite > 0 %}
 
-        <a href="{{ path('add_reservation', {annonceId: annonce.id}) }}"
-           class="btn btn-success btn-sm flex-grow-1">
-            <i class="bi bi-bag-plus"></i> Réserver
-        </a>
+                                <a href="{{ path('add_reservation', {annonceId: annonce.id}) }}"
+                                   class="btn btn-success btn-sm flex-grow-1">
+                                    <i class="bi bi-bag-plus" aria-hidden="true"></i> Réserver
+                                </a>
 
-    {% else %}
-        <span class="badge bg-secondary align-self-center">
-            Indisponible
-        </span>
-    {% endif %}
-{% endif %}
+                            {% else %}
+                                <span class="badge bg-secondary align-self-center">
+                                    Indisponible
+                                </span>
+                            {% endif %}
+                        {% endif %}
+
                         {% if (is_granted('ROLE_VENDEUR') and annonce.vendeur == app.user) or is_granted('ROLE_ADMIN') %}
-                            <a href="{{ path('edit_annonce', {id: annonce.id}) }}" class="btn btn-outline-secondary btn-sm">
-                                <i class="bi bi-pencil"></i>
+                            {# Modifier : lien avec texte accessible #}
+                            <a href="{{ path('edit_annonce', {id: annonce.id}) }}"
+                               class="btn btn-outline-secondary btn-sm"
+                               aria-label="Modifier l’annonce {{ annonce.titre }}"
+                               title="Modifier">
+                                <i class="bi bi-pencil" aria-hidden="true"></i>
                             </a>
+
+                            {# Supprimer : bouton avec texte accessible #}
                             <form method="post" action="{{ path('delete_annonce', {id: annonce.id}) }}"
                                   onsubmit="return confirm('Supprimer cette annonce ?')">
                                 <input type="hidden" name="_token" value="{{ csrf_token('delete_' ~ annonce.id) }}">
-                                <button class="btn btn-outline-danger btn-sm">
-                                    <i class="bi bi-trash"></i>
+                                <button type="submit"
+                                        class="btn btn-outline-danger btn-sm"
+                                        aria-label="Supprimer l’annonce {{ annonce.titre }}"
+                                        title="Supprimer">
+                                    <i class="bi bi-trash" aria-hidden="true"></i>
                                 </button>
                             </form>
                         {% endif %}

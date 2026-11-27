@@ -1,0 +1,931 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\DELL\\plateforme_anti_gaspillage\\e2e\\node_modules\\@playwright\\test\\cli.js",
+      "test"
+    ],
+    "configFile": "C:\\Users\\DELL\\plateforme_anti_gaspillage\\e2e\\playwright.config.js",
+    "rootDir": "C:/Users/DELL/plateforme_anti_gaspillage/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/DELL/plateforme_anti_gaspillage/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/DELL/plateforme_anti_gaspillage/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\DELL\\plateforme_anti_gaspillage\\e2e\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "C:\\Users\\DELL\\plateforme_anti_gaspillage\\e2e\\tests",
+        "snapshotDir": "C:\\Users\\DELL\\plateforme_anti_gaspillage\\e2e\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:8002",
+          "locale": "fr-FR",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "results/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "accessibilite.spec.js",
+      "file": "accessibilite.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Accessibilité (axe-core, WCAG 2.0/2.1 A et AA)",
+          "file": "accessibilite.spec.js",
+          "line": 61,
+          "column": 6,
+          "specs": [
+            {
+              "title": "A11Y-01 Page de connexion @nonfunc",
+              "ok": true,
+              "tags": [
+                "nonfunc"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3311,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "Accessibilité login : {\"critical\":0,\"serious\":1,\"moderate\":0,\"minor\":0}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T18:23:11.866Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e900db9004aeaadb6c48-c9c83e249859af3b69b6",
+              "file": "accessibilite.spec.js",
+              "line": 62,
+              "column": 3
+            },
+            {
+              "title": "A11Y-02 Liste des produits @nonfunc",
+              "ok": true,
+              "tags": [
+                "nonfunc"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4806,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "Accessibilité produits : {\"critical\":0,\"serious\":2,\"moderate\":0,\"minor\":0}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T18:23:15.694Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e900db9004aeaadb6c48-a6e60f960f0855c7ad14",
+              "file": "accessibilite.spec.js",
+              "line": 67,
+              "column": 3
+            },
+            {
+              "title": "A11Y-03 Liste des annonces @nonfunc",
+              "ok": true,
+              "tags": [
+                "nonfunc"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4408,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "Accessibilité annonces : {\"critical\":0,\"serious\":2,\"moderate\":0,\"minor\":0}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T18:23:20.532Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e900db9004aeaadb6c48-c282ecb0d190fd9494e7",
+              "file": "accessibilite.spec.js",
+              "line": 73,
+              "column": 3
+            },
+            {
+              "title": "A11Y-04 Formulaire d’ajout de produit @nonfunc",
+              "ok": true,
+              "tags": [
+                "nonfunc"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4286,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "Accessibilité produit-new : {\"critical\":0,\"serious\":2,\"moderate\":0,\"minor\":0}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T18:23:24.966Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e900db9004aeaadb6c48-e653263af36af1f87fac",
+              "file": "accessibilite.spec.js",
+              "line": 79,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "parcours-critique.spec.js",
+      "file": "parcours-critique.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Parcours critique et scénarios d’interface",
+          "file": "parcours-critique.spec.js",
+          "line": 10,
+          "column": 6,
+          "specs": [
+            {
+              "title": "E2E-01 Parcours critique : le vendeur crée un produit et une annonce, l’acheteur réserve @smoke @regression",
+              "ok": true,
+              "tags": [
+                "smoke",
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11951,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Le vendeur se connecte",
+                          "duration": 2853
+                        },
+                        {
+                          "title": "Création du produit (stock 12)",
+                          "duration": 1775
+                        },
+                        {
+                          "title": "Publication d’une annonce liée au produit",
+                          "duration": 1677
+                        },
+                        {
+                          "title": "L’acheteur se connecte et voit l’annonce",
+                          "duration": 2905
+                        },
+                        {
+                          "title": "L’acheteur réserve 2 unités",
+                          "duration": 1062
+                        },
+                        {
+                          "title": "Vérification : le stock est passé de 12 à 10",
+                          "duration": 356
+                        }
+                      ],
+                      "startTime": "2026-11-26T18:23:29.329Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9b3f59a5ed84394f831-1240c424f6850e9484f0",
+              "file": "parcours-critique.spec.js",
+              "line": 11,
+              "column": 3
+            },
+            {
+              "title": "E2E-02 Connexion refusée avec un mauvais mot de passe @smoke @regression",
+              "ok": true,
+              "tags": [
+                "smoke",
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2819,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T18:23:41.326Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9b3f59a5ed84394f831-94ae487f3c3ff71cfece",
+              "file": "parcours-critique.spec.js",
+              "line": 74,
+              "column": 3
+            },
+            {
+              "title": "E2E-03 Formulaire produit : les champs obligatoires sont contrôlés côté serveur @regression",
+              "ok": true,
+              "tags": [
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3654,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T18:23:44.168Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9b3f59a5ed84394f831-6c7d262cb5117b9a21a3",
+              "file": "parcours-critique.spec.js",
+              "line": 87,
+              "column": 3
+            },
+            {
+              "title": "E2E-04 Formulaire produit : une date d’expiration passée est refusée @regression",
+              "ok": true,
+              "tags": [
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4211,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T18:23:47.846Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9b3f59a5ed84394f831-1f9249b71c2bec9cd6d7",
+              "file": "parcours-critique.spec.js",
+              "line": 104,
+              "column": 3
+            },
+            {
+              "title": "E2E-05 Un acheteur ne peut pas ouvrir le formulaire d’ajout de produit (403) @regression",
+              "ok": true,
+              "tags": [
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3200,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T18:23:52.077Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9b3f59a5ed84394f831-4d2a83c296b3a6092989",
+              "file": "parcours-critique.spec.js",
+              "line": 118,
+              "column": 3
+            },
+            {
+              "title": "E2E-06 Déconnexion : la session est bien fermée @regression",
+              "ok": true,
+              "tags": [
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3916,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T18:23:55.303Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9b3f59a5ed84394f831-c229db6b539615f861a8",
+              "file": "parcours-critique.spec.js",
+              "line": 126,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "performance.spec.js",
+      "file": "performance.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Performance",
+          "file": "performance.spec.js",
+          "line": 9,
+          "column": 6,
+          "specs": [
+            {
+              "title": "PERF-01 Temps de chargement des pages clés (5 mesures, médiane) @nonfunc",
+              "ok": true,
+              "tags": [
+                "nonfunc"
+              ],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 22554,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "┌─────────┬────────────────┬────────────────┬──────────────────────────────┬────────────────┬─────────────┐\n│ (index) │ page           │ ttfb_median_ms │ dom_content_loaded_median_ms │ load_median_ms │ load_max_ms │\n├─────────┼────────────────┼────────────────┼──────────────────────────────┼────────────────┼─────────────┤\n│ 0       │ \u001b[32m'/produits'\u001b[39m    │ \u001b[33m91\u001b[39m             │ \u001b[33m202\u001b[39m                          │ \u001b[33m410\u001b[39m            │ \u001b[33m465\u001b[39m         │\n│ 1       │ \u001b[32m'/annonces'\u001b[39m    │ \u001b[33m192\u001b[39m            │ \u001b[33m274\u001b[39m                          │ \u001b[33m274\u001b[39m            │ \u001b[33m440\u001b[39m         │\n│ 2       │ \u001b[32m'/produit/new'\u001b[39m │ \u001b[33m112\u001b[39m            │ \u001b[33m230\u001b[39m                          │ \u001b[33m230\u001b[39m            │ \u001b[33m272\u001b[39m         │\n│ 3       │ \u001b[32m'/annonce/new'\u001b[39m │ \u001b[33m125\u001b[39m            │ \u001b[33m217\u001b[39m                          │ \u001b[33m218\u001b[39m            │ \u001b[33m315\u001b[39m         │\n└─────────┴────────────────┴────────────────┴──────────────────────────────┴────────────────┴─────────────┘\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T18:23:59.286Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0395ec5c307b4a8c0388-cf77ef31aedcd5872278",
+              "file": "performance.spec.js",
+              "line": 10,
+              "column": 3
+            },
+            {
+              "title": "PERF-02 Temps de réponse de la connexion API JWT (5 mesures) @nonfunc",
+              "ok": true,
+              "tags": [
+                "nonfunc"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5261,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "API login_check : {\"echantillons\":[923,841,850,770,895],\"mediane_ms\":850,\"max_ms\":923,\"budget_ms\":2000}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T18:24:21.903Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0395ec5c307b4a8c0388-66ff40ac9b56fd7c24d9",
+              "file": "performance.spec.js",
+              "line": 63,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "securite.spec.js",
+      "file": "securite.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Sécurité",
+          "file": "securite.spec.js",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "SEC-01 Connexion sans jeton CSRF refusée @regression",
+              "ok": true,
+              "tags": [
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 268,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T18:24:27.246Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2824253032e61af71310-0eb76bfdf017327ad5a4",
+              "file": "securite.spec.js",
+              "line": 5,
+              "column": 3
+            },
+            {
+              "title": "SEC-02 Le cookie de session est HttpOnly et SameSite @regression",
+              "ok": true,
+              "tags": [
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2630,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T18:24:27.550Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2824253032e61af71310-fb9b860bb9fa95395f04",
+              "file": "securite.spec.js",
+              "line": 17,
+              "column": 3
+            },
+            {
+              "title": "SEC-03 XSS stocké : un nom de produit piégé est affiché sans être exécuté @regression",
+              "ok": true,
+              "tags": [
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4434,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T18:24:30.198Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2824253032e61af71310-016a78f03779001ce377",
+              "file": "securite.spec.js",
+              "line": 26,
+              "column": 3
+            },
+            {
+              "title": "SEC-04 XSS réfléchi : le paramètre de recherche est échappé @regression",
+              "ok": true,
+              "tags": [
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2883,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T18:24:34.656Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2824253032e61af71310-5c5bcb22223dded7d25e",
+              "file": "securite.spec.js",
+              "line": 35,
+              "column": 3
+            },
+            {
+              "title": "SEC-05 Injection SQL dans les filtres : pas d’erreur serveur, pas de fuite SQL @regression",
+              "ok": true,
+              "tags": [
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4063,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T18:24:37.565Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2824253032e61af71310-4290631e1ed57325f958",
+              "file": "securite.spec.js",
+              "line": 43,
+              "column": 3
+            },
+            {
+              "title": "SEC-06 Téléversement : un fichier non image est refusé @regression",
+              "ok": true,
+              "tags": [
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4443,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T18:24:41.656Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2824253032e61af71310-a6fe18ceefb10d8a163f",
+              "file": "securite.spec.js",
+              "line": 60,
+              "column": 3
+            },
+            {
+              "title": "SEC-07 Relevé des en-têtes de sécurité HTTP (constat) @info",
+              "ok": true,
+              "tags": [
+                "info"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 153,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "En-têtes de sécurité : {\n  \"x-content-type-options\": null,\n  \"x-frame-options\": null,\n  \"content-security-policy\": null,\n  \"referrer-policy\": null,\n  \"strict-transport-security\": null,\n  \"permissions-policy\": null,\n  \"server\": null,\n  \"x-powered-by\": \"PHP/8.5.1\"\n}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T18:24:46.116Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2824253032e61af71310-f5004e6e5df2b4a66ca9",
+              "file": "securite.spec.js",
+              "line": 82,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-26T18:23:10.543Z",
+    "duration": 96227.01199999999,
+    "expected": 19,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
